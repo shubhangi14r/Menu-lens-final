@@ -1,0 +1,9 @@
+
+{
+  "name": "Menu Lens",
+  "description": "Sophisticated AI-powered menu analyzer that provides real-time dietary safety ratings, translations, and modification suggestions for any dining experience.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

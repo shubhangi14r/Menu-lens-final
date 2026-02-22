@@ -1,0 +1,291 @@
+/* Global styles for the Menu‑Lens app.
+ * TailwindCSS from CDN is used for most layout & utilities. */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Smooth page transitions */
+*,
+*::before,
+*::after {
+  scroll-behavior: smooth;
+}
+
+/* Entry animations used alongside Tailwind utility classes */
+@keyframes ml-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ml-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ml-slide-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ml-slide-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in.fade-in {
+  animation: ml-fade-in-up 0.7s ease-out both;
+}
+
+.animate-in.slide-in-from-right {
+  animation: ml-slide-in-right 0.6s ease-out both;
+}
+
+.animate-in.slide-in-from-bottom {
+  animation: ml-slide-in-bottom 0.7s ease-out both;
+}
+
+.animate-in.slide-in-from-top-2 {
+  animation: ml-slide-in-top 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none !important;
+  }
+}
+
+/* Link underline hover animation for nav/footer links */
+.ml-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ml-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.15rem;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fb7185, #f97316);
+  transition: width 220ms ease-out;
+}
+
+.ml-link-underline:hover::after {
+  width: 100%;
+}
+
+/* Hero float + parallax */
+.ml-hero-float {
+  animation: ml-fade-in-up 1s ease-out, ml-hero-bob 6s ease-in-out infinite;
+}
+
+@keyframes ml-hero-bob {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.ml-hero-parallax {
+  animation: ml-hero-parallax 16s ease-in-out infinite alternate;
+}@keyframes ml-hero-parallax {
+  0% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-6px, -4px, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(4px, 3px, 0);
+  }
+}
+
+/* Soft custom scrollbars for overlays/panels */
+.ml-scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
+
+.ml-scroll-soft::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ml-scroll-soft::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ml-scroll-soft::-webkit-scrollbar-thumb {
+  background: #cbd5f5;
+  border-radius: 999px;
+}
+
+/* Scanner grid + beam */
+.ml-scan-grid {
+  background-image:
+    linear-gradient(rgba(15, 118, 110, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 110, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.7;
+}
+
+.ml-scan-beam {
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 185, 129, 0) 0%,
+    rgba(16, 185, 129, 0.3) 40%,
+    rgba(45, 212, 191, 0.8) 50%,
+    rgba(16, 185, 129, 0.3) 60%,
+    rgba(16, 185, 129, 0) 100%
+  );
+  mix-blend-mode: screen;
+  animation: ml-scan-beam 2.6s linear infinite;
+}
+
+@keyframes ml-scan-beam {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.ml-scan-particles {
+  background-image: radial-gradient(circle, rgba(45, 212, 191, 0.18) 1px, transparent 0);
+  background-size: 40px 40px;
+  opacity: 0.7;
+  animation: ml-scan-particles 8s linear infinite;
+}
+
+@keyframes ml-scan-particles {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 80px 80px;
+  }
+}
+
+.ml-scan-progress {
+  animation: ml-scan-progress 1.3s ease-in-out infinite;
+}
+
+@keyframes ml-scan-progress {
+  0% {
+    transform: translateX(-20%);
+  }
+  50% {
+    transform: translateX(5%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.ml-alert-pulse {
+  animation: ml-alert-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ml-alert-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.4;
+  }
+}
+
+.ml-unsafe-shake {
+  animation: ml-unsafe-shake 400ms ease-in-out;
+}
+
+@keyframes ml-unsafe-shake {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Crave-style brand colors used by the "interf" layout */
+:root {
+  --crave-green: #c8f265;
+  --crave-pink: #db3e8e;
+  --crave-light-pink: #f4bad7;
+}
+
+.bg-crave-green {
+  background-color: var(--crave-green);
+}
+
+.bg-crave-pink {
+  background-color: var(--crave-pink);
+}
+
+.bg-crave-light-pink {
+  background-color: var(--crave-light-pink);
+}
+
+.text-crave-pink {
+  color: var(--crave-pink);
+}
+
+.text-crave-light-pink {
+  color: var(--crave-light-pink);
+}
+
+.border-crave-pink {
+  border-color: var(--crave-pink);
+}

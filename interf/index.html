@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu Lens</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --crave-green: #c8f265;
+        --crave-pink: #db3e8e;
+        --crave-light-pink: #f4bad7;
+      }
+      body {
+        font-family: 'Lexend', sans-serif;
+        background-color: #f8f8f8;
+        color: #1a1a1a;
+      }
+      .bg-crave-green { background-color: var(--crave-green); }
+      .bg-crave-pink { background-color: var(--crave-pink); }
+      .bg-crave-light-pink { background-color: var(--crave-light-pink); }
+      .text-crave-pink { color: var(--crave-pink); }
+      .border-crave-pink { border-color: var(--crave-pink); }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react": "https://esm.sh/react@^19.2.4",
+        "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

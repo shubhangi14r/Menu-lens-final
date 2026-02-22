@@ -1,0 +1,8 @@
+
+{
+  "name": "Menu-Lens - AI Menu Scanner",
+  "description": "An AI-powered dining assistant that scans restaurant menus and filters safe food options based on your specific allergies, religious dietary restrictions, and current health.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
